@@ -1,0 +1,23 @@
+{
+	"node": "n8n-nodes-nodehelix.nodeHelixChatModel",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["AI"],
+	"alias": ["DeepSeek", "Seedance", "Seedream", "GLM", "AI video", "AI image", "text to video"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/MetatechID/n8n-nodes-nodehelix#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://nodehelix.io/docs"
+			}
+		]
+	},
+	"subcategories": {
+		"AI": ["Language Models", "Root Nodes"],
+		"Language Models": ["Chat Models (Recommended)"]
+	}
+}

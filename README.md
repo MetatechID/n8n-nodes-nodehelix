@@ -1,0 +1,51 @@
+# n8n-nodes-nodehelix
+
+Use DeepSeek, GLM, Seedream and Seedance in [n8n](https://n8n.io/) with one [NodeHelix](https://nodehelix.io) API key. NodeHelix is an OpenAI-compatible AI API by Metatech, paid per use with no subscription.
+
+## Nodes
+
+**NodeHelix**
+
+| Resource | Operation | What it does |
+|---|---|---|
+| Text | Message a Model | Sends a message to a chat model and returns the answer |
+| Image | Generate | Makes images from a prompt, or changes images you already have |
+| Video | Generate | Makes a video, waits until it is ready and returns the MP4 |
+| Video | Get | Returns the status and file of a video started earlier |
+
+**NodeHelix Chat Model** plugs into the AI Agent and other AI nodes as their language model.
+
+The model lists come from NodeHelix when you open them, so new models appear without an update.
+
+## Installation
+
+In n8n, open **Settings > Community Nodes > Install** and enter `n8n-nodes-nodehelix`. See the [n8n installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
+
+## Credentials
+
+1. [Create a NodeHelix account](https://nodehelix.io/register) and add balance.
+2. Open AI Studio in the dashboard and create an API key. It starts with `nh_sk_`.
+3. In n8n, create a **NodeHelix API** credential and paste the key. n8n checks it for free.
+
+## Example: product photo to video
+
+1. **Schedule Trigger** or **Google Sheets**: one row per product.
+2. **NodeHelix**, Text: "Write a one-sentence video idea for {{ $json.product }}".
+3. **NodeHelix**, Video, Generate: use `{{ $json.text }}` as the prompt and add the product photo under *Options > First Frame Image URL*.
+4. **Google Drive** or **YouTube**: upload the `data` file.
+
+## Good to know
+
+- Videos are charged per second and images per image. [Current prices](https://nodehelix.io/pricing).
+- Making a video usually takes a few minutes. If the step stops waiting, it shows the job ID: use **Video > Get** to fetch the video. Running **Generate** again makes and charges a new one, so leave *Retry On Fail* off for that step.
+- A video that could not be made is refunded automatically.
+- Keep *Download File* on and save the file in a later step, so you have your own copy.
+
+## Resources
+
+- [NodeHelix documentation](https://nodehelix.io/docs)
+- [Help: support@nodehelix.io](mailto:support@nodehelix.io)
+
+## License
+
+[MIT](LICENSE.md)

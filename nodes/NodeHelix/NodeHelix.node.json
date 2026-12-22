@@ -1,0 +1,22 @@
+{
+	"node": "n8n-nodes-nodehelix.nodeHelix",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["AI", "Marketing & Content"],
+	"alias": ["DeepSeek", "Seedance", "Seedream", "GLM", "AI video", "AI image", "text to video"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/MetatechID/n8n-nodes-nodehelix#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://nodehelix.io/docs"
+			}
+		]
+	},
+	"subcategories": {
+		"AI": ["Tools", "Root Nodes"]
+	}
+}

@@ -1,0 +1,63 @@
+{
+	"name": "n8n-nodes-nodehelix",
+	"version": "0.1.0",
+	"description": "n8n nodes for NodeHelix: DeepSeek and GLM chat, Seedance video and Seedream images with one API key",
+	"license": "MIT",
+	"homepage": "https://nodehelix.io",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"nodehelix",
+		"deepseek",
+		"glm",
+		"seedance",
+		"seedream",
+		"ai-video",
+		"ai-image",
+		"llm"
+	],
+	"author": {
+		"name": "NodeHelix by Metatech",
+		"email": "support@nodehelix.io"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/MetatechID/n8n-nodes-nodehelix.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "n8n-node build && node --test test/*.test.cjs",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"aiNodeSdkVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/NodeHelixApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/NodeHelix/NodeHelix.node.js",
+			"dist/nodes/NodeHelixChatModel/NodeHelixChatModel.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.7.3",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"@n8n/ai-node-sdk": "*",
+		"n8n-workflow": "*"
+	}
+}
