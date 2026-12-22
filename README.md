@@ -1,6 +1,6 @@
 # n8n-nodes-nodehelix
 
-Use DeepSeek, GLM, Seedream and Seedance in [n8n](https://n8n.io/) with one [NodeHelix](https://nodehelix.io) API key. NodeHelix is an OpenAI-compatible AI API by Metatech, paid per use with no subscription.
+Use DeepSeek, GLM, Seedream and Seedance in [n8n](https://n8n.io/) with one [NodeHelix](https://nodehelix.io/?utm_source=n8n&utm_medium=plugin) API key. NodeHelix is an OpenAI-compatible AI API by Metatech, paid per use with no subscription.
 
 ## Nodes
 
@@ -23,7 +23,7 @@ In n8n, open **Settings > Community Nodes > Install** and enter `n8n-nodes-nodeh
 
 ## Credentials
 
-1. [Create a NodeHelix account](https://nodehelix.io/register) and add balance.
+1. [Create a NodeHelix account](https://nodehelix.io/register?utm_source=n8n&utm_medium=plugin) and add balance.
 2. Open AI Studio in the dashboard and create an API key. It starts with `nh_sk_`.
 3. In n8n, create a **NodeHelix API** credential and paste the key. n8n checks it for free.
 
@@ -36,14 +36,14 @@ In n8n, open **Settings > Community Nodes > Install** and enter `n8n-nodes-nodeh
 
 ## Good to know
 
-- Videos are charged per second and images per image. [Current prices](https://nodehelix.io/pricing).
+- Videos are charged per second and images per image. [Current prices](https://nodehelix.io/pricing?utm_source=n8n&utm_medium=plugin).
 - Making a video usually takes a few minutes. If the step stops waiting, it shows the job ID: use **Video > Get** to fetch the video. Running **Generate** again makes and charges a new one, so leave *Retry On Fail* off for that step.
 - A video that could not be made is refunded automatically.
 - Keep *Download File* on and save the file in a later step, so you have your own copy.
 
 ## Resources
 
-- [NodeHelix documentation](https://nodehelix.io/docs)
+- [NodeHelix documentation](https://nodehelix.io/docs?utm_source=n8n&utm_medium=plugin)
 - [Help: support@nodehelix.io](mailto:support@nodehelix.io)
 
 ## License
