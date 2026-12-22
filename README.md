@@ -27,12 +27,17 @@ In n8n, open **Settings > Community Nodes > Install** and enter `n8n-nodes-nodeh
 2. Open AI Studio in the dashboard and create an API key. It starts with `nh_sk_`.
 3. In n8n, create a **NodeHelix API** credential and paste the key. n8n checks it for free.
 
-## Example: product photo to video
+## Ready-made workflow: product photo to video
 
-1. **Schedule Trigger** or **Google Sheets**: one row per product.
-2. **NodeHelix**, Text: "Write a one-sentence video idea for {{ $json.product }}".
-3. **NodeHelix**, Video, Generate: use `{{ $json.text }}` as the prompt and add the product photo under *Options > First Frame Image URL*.
-4. **Google Drive** or **YouTube**: upload the `data` file.
+Fill in a form with a product name and a photo link, and get back a 5-second video that starts from your photo.
+
+In n8n, open a new workflow, choose **Import from URL** and paste:
+
+```
+https://raw.githubusercontent.com/MetatechID/n8n-nodes-nodehelix/main/workflows/product-photo-to-video.json
+```
+
+Then add your NodeHelix credential to the two NodeHelix steps and run it.
 
 ## Good to know
 

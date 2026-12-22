@@ -1,0 +1,193 @@
+{
+  "name": "Turn a product photo into a video with Seedance and DeepSeek",
+  "nodes": [
+    {
+      "id": "Read Me",
+      "name": "Read Me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        120
+      ],
+      "parameters": {
+        "content": "## Product photo to video\n\nFill in a form with a product name and a photo link. You get back a 5 second video that starts from your photo.\n\n### Set up\n1. Install `n8n-nodes-nodehelix` under **Settings > Community Nodes** (self-hosted n8n).\n2. [Create a NodeHelix key](https://nodehelix.io/register?utm_source=n8n&utm_medium=template) and add balance.\n3. Add the key to **Write Video Idea** and **Make Video**.\n4. Run the workflow and open the form.\n\nEach run is charged per second of video. [Current prices](https://nodehelix.io/pricing?utm_source=n8n&utm_medium=template).",
+        "width": 360,
+        "height": 420
+      }
+    },
+    {
+      "id": "Note Idea",
+      "name": "Note Idea",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        190,
+        120
+      ],
+      "parameters": {
+        "content": "### 1. Idea\nDeepSeek writes the camera move.",
+        "width": 220,
+        "height": 340,
+        "color": 5
+      }
+    },
+    {
+      "id": "Note Video",
+      "name": "Note Video",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        430,
+        120
+      ],
+      "parameters": {
+        "content": "### 2. Video\nSeedance animates the photo. Leave *Retry On Fail* off: a retry makes and charges a new video.",
+        "width": 220,
+        "height": 340,
+        "color": 4
+      }
+    },
+    {
+      "id": "product-form",
+      "name": "Product Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "formTitle": "Turn a product photo into a video",
+        "formDescription": "Making the video usually takes a few minutes. Keep this page open.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Product name",
+              "placeholder": "Ceramic coffee mug",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Photo link",
+              "placeholder": "https://example.com/mug.jpg",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Video shape",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "9:16"
+                  },
+                  {
+                    "option": "1:1"
+                  },
+                  {
+                    "option": "16:9"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "webhookId": "nodehelix-product-video"
+    },
+    {
+      "id": "write-video-idea",
+      "name": "Write Video Idea",
+      "type": "n8n-nodes-nodehelix.nodeHelix",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "resource": "text",
+        "operation": "message",
+        "message": "=Write one sentence describing a 5 second product video of: {{ $json['Product name'] }}. The first frame is the product photo. Describe one slow camera move and the light. Keep the product unchanged. No people, no text on screen. Reply with the sentence only."
+      }
+    },
+    {
+      "id": "make-video",
+      "name": "Make Video",
+      "type": "n8n-nodes-nodehelix.nodeHelix",
+      "typeVersion": 1,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "resource": "video",
+        "operation": "generate",
+        "prompt": "={{ $json.text }}",
+        "duration": 5,
+        "aspectRatio": "={{ $('Product Form').item.json['Video shape'] }}",
+        "videoOptions": {
+          "firstFrameUrl": "={{ $('Product Form').item.json['Photo link'] }}"
+        }
+      }
+    },
+    {
+      "id": "give-video",
+      "name": "Give Video",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "returnBinary",
+        "completionTitle": "Your video is ready",
+        "completionMessage": "The download starts by itself.",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "webhookId": "nodehelix-product-video-end"
+    }
+  ],
+  "connections": {
+    "Product Form": {
+      "main": [
+        [
+          {
+            "node": "Write Video Idea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Video Idea": {
+      "main": [
+        [
+          {
+            "node": "Make Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make Video": {
+      "main": [
+        [
+          {
+            "node": "Give Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

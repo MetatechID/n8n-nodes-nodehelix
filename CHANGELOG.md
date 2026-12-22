@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Ready-made workflow: product photo to video
+
 ## 0.1.1
 
 - Published from GitHub Actions with npm provenance
