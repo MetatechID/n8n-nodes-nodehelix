@@ -11,7 +11,7 @@
         120
       ],
       "parameters": {
-        "content": "## Product photo to video\n\nFill in a form with a product name and a photo link. You get back a 5 second video that starts from your photo.\n\n### Set up\n1. Install `n8n-nodes-nodehelix` under **Settings > Community Nodes** (self-hosted n8n).\n2. [Create a NodeHelix key](https://nodehelix.io/register?utm_source=n8n&utm_medium=template) and add balance.\n3. Add the key to **Write Video Idea** and **Make Video**.\n4. Run the workflow and open the form.\n\nEach run is charged per second of video. [Current prices](https://nodehelix.io/pricing?utm_source=n8n&utm_medium=template).",
+        "content": "## Product photo to video\n\nFill in a form with a product name and a photo link. You get back a 5 second video that starts from your photo.\n\n### Set up\n1. Install `n8n-nodes-nodehelix` under **Settings > Community Nodes** (self-hosted n8n). Until n8n has reviewed it, start n8n with `N8N_UNVERIFIED_PACKAGES_ENABLED=true`.\n2. [Create a NodeHelix key](https://nodehelix.io/register?utm_source=n8n&utm_medium=template) and add balance.\n3. Add the key to **Write Video Idea** and **Make Video**.\n4. Run the workflow and open the form.\n\nEach run is charged per second of video. [Current prices](https://nodehelix.io/pricing?utm_source=n8n&utm_medium=template).",
         "width": 360,
         "height": 420
       }

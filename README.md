@@ -21,6 +21,8 @@ The model lists come from NodeHelix when you open them, so new models appear wit
 
 In n8n, open **Settings > Community Nodes > Install** and enter `n8n-nodes-nodehelix`. See the [n8n installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
 
+This package is waiting for n8n's review. Until then, recent n8n versions only install it when the server is started with `N8N_UNVERIFIED_PACKAGES_ENABLED=true`. On n8n Cloud, use the workflow without the plugin below.
+
 ## Credentials
 
 1. [Create a NodeHelix account](https://nodehelix.io/register?utm_source=n8n&utm_medium=plugin) and add balance.
@@ -31,13 +33,19 @@ In n8n, open **Settings > Community Nodes > Install** and enter `n8n-nodes-nodeh
 
 Fill in a form with a product name and a photo link, and get back a 5-second video that starts from your photo.
 
-In n8n, open a new workflow, choose **Import from URL** and paste:
+In n8n, open a new workflow, choose **Import from URL** and paste one of these:
+
+**Built-in n8n nodes only.** Works on n8n Cloud and self-hosted. Uses a Bearer Auth credential with your NodeHelix key.
+
+```
+https://raw.githubusercontent.com/MetatechID/n8n-nodes-nodehelix/main/workflows/product-photo-to-video-no-plugin.json
+```
+
+**With this plugin.** Fewer steps.
 
 ```
 https://raw.githubusercontent.com/MetatechID/n8n-nodes-nodehelix/main/workflows/product-photo-to-video.json
 ```
-
-Then add your NodeHelix credential to the two NodeHelix steps and run it.
 
 ## Good to know
 

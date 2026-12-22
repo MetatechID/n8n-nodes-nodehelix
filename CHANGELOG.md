@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Second product photo to video workflow that needs no plugin
+- Installation notes for n8n versions that block unreviewed packages
+
 ## 0.1.2
 
 - Ready-made workflow: product photo to video
