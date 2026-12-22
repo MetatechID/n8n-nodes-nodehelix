@@ -2,6 +2,10 @@
 
 Use DeepSeek, GLM, Seedream and Seedance in [n8n](https://n8n.io/) with one [NodeHelix](https://nodehelix.io/?utm_source=n8n&utm_medium=plugin) API key. NodeHelix is an OpenAI-compatible AI API by Metatech, paid per use with no subscription.
 
+[![Watch: run an n8n AI Agent on DeepSeek in 5 steps](https://nodehelix.io/media/lp/n8n-deepseek.jpg)](https://youtu.be/6DxFltFgtrI)
+
+Watch the 48-second walkthrough, or read the guides: [DeepSeek in n8n](https://nodehelix.io/lp/deepseek-n8n-dify-setup?utm_source=n8n&utm_medium=plugin) and [Seedance video in n8n](https://nodehelix.io/lp/seedance-n8n-automation?utm_source=n8n&utm_medium=plugin).
+
 ## Nodes
 
 **NodeHelix**
