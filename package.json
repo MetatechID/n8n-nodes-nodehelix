@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-nodehelix",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n nodes for NodeHelix: DeepSeek and GLM chat, Seedance video and Seedream images with one API key",
 	"license": "MIT",
 	"homepage": "https://nodehelix.io",
