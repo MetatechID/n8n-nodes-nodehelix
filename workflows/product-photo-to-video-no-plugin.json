@@ -11,9 +11,9 @@
         100
       ],
       "parameters": {
-        "content": "## Turn a product photo into a video\n\nFill in a form with a product name and a photo link. You get back a 5 second video that starts from your photo. Works on n8n Cloud and self-hosted, with built-in nodes only.\n\n### Set up\n1. [Create a NodeHelix key](https://nodehelix.io/register?utm_source=n8n&utm_medium=template) and add balance.\n2. Make a **Bearer Auth** credential and paste the key as the token.\n3. Choose it in **Write Video Idea**, **Start Video** and **Check Video**.\n4. Run the workflow and open the form. The photo link must be public.\n\nVideos are charged per second. [Current prices](https://nodehelix.io/pricing?utm_source=n8n&utm_medium=template).",
-        "width": 380,
-        "height": 460
+        "content": "## Turn a product photo into a video\n\nFor online sellers who have product photos but no videos. Fill in a form with a product name and a photo link. You get back a 5 second video that starts from your photo. Works on n8n Cloud and self-hosted, with built-in nodes only.\n\n### Set up\n1. [Create a NodeHelix key](https://nodehelix.io/register?utm_source=n8n&utm_medium=template) and add balance.\n2. Make a **Bearer Auth** credential and paste the key as the token.\n3. Choose it in **Write Video Idea**, **Start Video** and **Check Video**.\n4. Run the workflow and open the form.\n\n### Limits\n- The photo link must be public.\n- Photos with a clear real face are refused. A refused video is refunded and the form shows the reason.\n- One video per form entry, 5 seconds, 720p. Change length and size in **Start Video**.\n\nVideos are charged per second. [Current prices](https://nodehelix.io/pricing?utm_source=n8n&utm_medium=template).",
+        "width": 400,
+        "height": 640
       }
     },
     {
